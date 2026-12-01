@@ -47,7 +47,7 @@
   },
   "overrides": {
     "glob": "^14.0.3",
-    "minimatch": "^11.0.3",
+    "minimatch": "^11.0.10",
     "path-to-regexp": "^6.3.0",
     "zod": "^4.6.6"
   },
