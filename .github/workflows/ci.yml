@@ -61,14 +61,13 @@ jobs:
             --root-dir ./dist/client
             --exclude 'https://odio.love/.*'
             --exclude 'releases\.xml'
-            --exclude 'https://docs.odio.love/.*'
             --exclude 'https://pwa.odio.love/.*'
             --exclude 'https://(.*\.)?linkedin\.com/.*'
             --exclude 'https://(.*\.)?medium\.com/.*'
             --exclude 'http://(.*\.)?bluez\.org/.*'
             --exclude 'https://gnudb\.org/.*'
             --exclude 'https://pipewire\.org/.*'
-            --accept 200,403,418
+            --accept 200,307,403,418
             --insecure
             ./dist/client
           fail: true
