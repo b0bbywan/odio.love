@@ -135,10 +135,10 @@ export function buildSiteSchema({ description, version }: BuildSiteSchemaArgs) {
         url: SITE_URL,
         applicationCategory: 'MultimediaApplication',
         applicationSubCategory: 'Audio Streaming',
-        operatingSystem: 'Raspberry Pi OS Lite (Trixie), Debian 13',
+        operatingSystem: 'Raspberry Pi OS Lite (Trixie), Debian 13, Ubuntu 26.04',
         processorRequirements: 'ARMv6, ARMv7, ARM64 (aarch64), x86-64',
         softwareRequirements:
-          'Raspberry Pi OS Lite (Trixie) or Debian 13; bare-metal install via curl',
+          'Raspberry Pi OS Lite (Trixie), Debian 13 or Ubuntu 26.04; bare-metal install via curl',
         softwareVersion: version,
         sameAs: [installerRepo, 'https://docs.odio.love'],
         downloadUrl: `${SITE_URL}/install`,

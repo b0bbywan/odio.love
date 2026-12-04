@@ -2,7 +2,7 @@
 
 > Open-source audio streaming OS for Raspberry Pi, built for makers and tinkerers. Flash an SD card and your Pi wakes up as a full audiophile streamer: no subscription, no cloud, no vendor lock-in.
 
-odio runs on Pi B/Zero W through Pi 5 (armv6l/armv7/arm64) and on x86-64 Debian 13. One install script, MPD-based, hackable end-to-end, designed for Home Assistant integration as native entities (not just a media player card).
+odio runs on Pi B/Zero W through Pi 5 (armv6l/armv7/arm64) and on x86-64 Debian 13 or Ubuntu 26.04. One install script, MPD-based, hackable end-to-end, designed for Home Assistant integration as native entities (not just a media player card).
 
 ## What sets it apart
 - Audio protocols: AirPlay 2, Bluetooth audio, Snapcast multi-room, UPnP/DLNA, PulseAudio TCP sink, web radios, CD & USB auto-play with metadata

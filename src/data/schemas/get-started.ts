@@ -19,7 +19,7 @@ export function buildGetStartedSchema({
     supply: [
       {
         '@type': 'HowToSupply',
-        name: 'Raspberry Pi (B/B+/Zero W, 2, 3, 4, 5, Zero 2 W) or x86-64 device running Debian 13',
+        name: 'Raspberry Pi (B/B+/Zero W, 2, 3, 4, 5, Zero 2 W) or x86-64 device running Debian 13 or Ubuntu 26.04',
       },
       {
         '@type': 'HowToSupply',
