@@ -47,8 +47,9 @@
   },
   "overrides": {
     "css-what": "^8.1.0",
-    "tar": "^8.0.5",
-    "path-to-regexp": "^6.3.0"
+    "path-to-regexp": "^6.3.0",
+    "semver": "^7.8.6",
+    "tar": "^8.0.5"
   },
   "allowScripts": {
     "esbuild@0.28.1": true
