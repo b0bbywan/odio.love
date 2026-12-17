@@ -33,7 +33,7 @@ export const compatibleHardware: CompatibleHardware[] = [
   { label: 'Raspberry Pi 3, 4, 5, Zero 2 W - arm64' },
   { label: 'Radxa Zero 3W - arm64', communityReport: 'https://github.com/b0bbywan/odios/issues/105' },
   { label: 'Desktop, NAS - x86-64' },
-  { label: 'Debian 13 (Trixie)' },
+  { label: 'Debian 13 (Trixie), Ubuntu 26.04' },
 ];
 
 export const verifiedPlatforms: VerifiedPlatform[] = [

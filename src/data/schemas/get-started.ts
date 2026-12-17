@@ -45,7 +45,7 @@ export function buildGetStartedSchema({
         '@type': 'HowToStep',
         position: 2,
         name: 'Path B - Install on existing Debian or Pi OS',
-        text: `Boot into Raspberry Pi OS Lite (Trixie) or Debian 13 and run: ${installCmd}. The installer pulls about 800 MB and handles all dependencies and services.`,
+        text: `Boot into Raspberry Pi OS Lite (Trixie), Debian 13 or Ubuntu 26.04 and run: ${installCmd}. The installer pulls about 800 MB and handles all dependencies and services.`,
         url: `${SITE_URL}/install`,
       },
       {
