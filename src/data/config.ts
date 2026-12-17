@@ -37,7 +37,11 @@ export const compatibleHardware: CompatibleHardware[] = [
 export const verifiedPlatforms: VerifiedPlatform[] = [
   {
     arch: 'armv6l',
-    examples: [{ label: 'Raspberry Pi B' }, { label: 'Raspberry Pi B+ - Raspberry Pi OS Lite (Trixie)' }],
+    examples: [
+      { label: 'Raspberry Pi B' },
+      { label: 'Raspberry Pi B+ - Raspberry Pi OS Lite (Trixie)' },
+      { label: 'Raspberry Pi Zero - Raspberry Pi OS Lite (Trixie)' },
+    ],
     incoming: false,
   },
   {
@@ -49,6 +53,7 @@ export const verifiedPlatforms: VerifiedPlatform[] = [
     arch: 'arm64',
     examples: [
       { label: 'Raspberry Pi 3B+ - Raspberry Pi OS Lite (Trixie)' },
+      { label: 'Raspberry Pi 4 - Raspberry Pi OS (Trixie)', communityReport: 'https://github.com/b0bbywan/odios/discussions/122' },
       { label: 'Radxa Zero 3W - Debian 13 (Trixie)', communityReport: 'https://github.com/b0bbywan/odios/issues/105' },
     ],
     incoming: false,
