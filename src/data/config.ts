@@ -28,7 +28,7 @@ export interface VerifiedOther {
 export const installCmd = 'curl -fsSL https://odio.love/install | bash';
 
 export const compatibleHardware: CompatibleHardware[] = [
-  { label: 'Raspberry Pi B, B+, Zero W - armv6l (800 MHz recommended)' },
+  { label: 'Raspberry Pi B, B+, Zero, Zero W - armv6l (800 MHz recommended)' },
   { label: 'Raspberry Pi 2 - armv7' },
   { label: 'Raspberry Pi 3, 4, 5, Zero 2 W - arm64' },
   { label: 'Radxa Zero 3W - arm64', communityReport: 'https://github.com/b0bbywan/odios/issues/105' },
