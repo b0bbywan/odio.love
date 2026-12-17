@@ -1,74 +1,70 @@
 import { repos } from './repos.js';
 
-export interface VerifiedExample {
-  label: string;
+export interface TestedSetup {
+  board: string;
+  os: string;
   // Community report, for setups tested by users rather than the maintainer:
   // its public URL, or true for a report received privately (e.g. by email)
   communityReport?: string | true;
 }
 
-export interface VerifiedPlatform {
+export interface HardwarePlatform {
   arch: string;
-  examples: VerifiedExample[];
+  // Short caveat shown next to the architecture
+  note?: string;
+  // Boards expected to work on this architecture
+  boards: string;
+  // Setups actually tested, by the maintainer or the community
+  tested: TestedSetup[];
   incoming: boolean;
-}
-
-export interface CompatibleHardware {
-  label: string;
-  // Community report, for boards tested by users rather than the maintainer:
-  // its public URL, or true for a report received privately (e.g. by email)
-  communityReport?: string | true;
-}
-
-export interface VerifiedOther {
-  label: string;
-  note: string;
 }
 
 export const installCmd = 'curl -fsSL https://odio.love/install | bash';
 
-export const compatibleHardware: CompatibleHardware[] = [
-  { label: 'Raspberry Pi B, B+, Zero, Zero W - armv6l (800 MHz recommended)' },
-  { label: 'Raspberry Pi 2 - armv7' },
-  { label: 'Raspberry Pi 3, 4, 5, Zero 2 W - arm64' },
-  { label: 'Radxa Zero 3W - arm64', communityReport: 'https://github.com/b0bbywan/odios/issues/105' },
-  { label: 'Desktop, NAS - x86-64' },
-  { label: 'Debian 13 (Trixie), Ubuntu 26.04' },
-];
+export const supportedOs = 'Raspberry Pi OS Lite (Trixie), Debian 13 or Ubuntu 26.04';
 
-export const verifiedPlatforms: VerifiedPlatform[] = [
+export const hardwarePlatforms: HardwarePlatform[] = [
   {
     arch: 'armv6l',
-    examples: [
-      { label: 'Raspberry Pi B' },
-      { label: 'Raspberry Pi B+ - Raspberry Pi OS Lite (Trixie)' },
-      { label: 'Raspberry Pi Zero - Raspberry Pi OS Lite (Trixie)', communityReport: true },
+    note: '800 MHz recommended',
+    boards: 'Pi B · B+ · Zero · Zero W',
+    tested: [
+      { board: 'Raspberry Pi B', os: 'Raspberry Pi OS Lite (Trixie)' },
+      { board: 'Raspberry Pi B+', os: 'Raspberry Pi OS Lite (Trixie)' },
+      { board: 'Raspberry Pi Zero', os: 'Raspberry Pi OS Lite (Trixie)', communityReport: true },
     ],
     incoming: false,
   },
   {
     arch: 'armv7',
-    examples: [{ label: 'Raspberry Pi 2B - Raspberry Pi OS Lite' }, { label: 'Raspberry Pi 3B+ - Raspberry Pi OS Lite (Trixie 13.4)' }],
+    note: 'Trixie ≥ 13.4',
+    boards: 'Pi 2 · Pi 3 (32-bit OS)',
+    tested: [
+      { board: 'Raspberry Pi 2B', os: 'Raspberry Pi OS Lite (Trixie ≥ 13.4)' },
+      { board: 'Raspberry Pi 3B+', os: 'Raspberry Pi OS Lite (Trixie ≥ 13.4)' },
+    ],
     incoming: false,
   },
   {
     arch: 'arm64',
-    examples: [
-      { label: 'Raspberry Pi 3B+ - Raspberry Pi OS Lite (Trixie)' },
-      { label: 'Raspberry Pi 4 - Raspberry Pi OS (Trixie)', communityReport: 'https://github.com/b0bbywan/odios/discussions/122' },
-      { label: 'Radxa Zero 3W - Debian 13 (Trixie)', communityReport: 'https://github.com/b0bbywan/odios/issues/105' },
+    boards: 'Pi 3 · 4 · 5 · Zero 2 W · Radxa Zero 3W',
+    tested: [
+      { board: 'Raspberry Pi 3B+', os: 'Raspberry Pi OS Lite (Trixie)' },
+      { board: 'Raspberry Pi 4', os: 'Raspberry Pi OS (Trixie)', communityReport: 'https://github.com/b0bbywan/odios/discussions/122' },
+      { board: 'Radxa Zero 3W', os: 'Debian 13 (Trixie)', communityReport: 'https://github.com/b0bbywan/odios/issues/105' },
     ],
     incoming: false,
   },
   {
     arch: 'x86-64',
-    examples: [{ label: 'Desktop - Debian 13 Gnome' }, { label: 'NAS - OpenMediaVault 8' }],
+    boards: 'Desktop · NAS',
+    tested: [
+      { board: 'Desktop', os: 'Debian 13 Gnome' },
+      { board: 'Desktop', os: 'Fedora ≥ 43 (manual install)' },
+      { board: 'NAS', os: 'OpenMediaVault 8' },
+    ],
     incoming: false,
   },
-];
-
-export const verifiedOther: VerifiedOther[] = [
-  { label: 'Fedora 43 x86-64', note: 'API only/manual' },
 ];
 
 export const imagerManifestUrl = 'https://odio.love/odio.rpi-imager-manifest';
