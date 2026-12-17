@@ -66,6 +66,7 @@ const keywords = [
   'Raspberry Pi audio streamer',
   'old Raspberry Pi',
   'Raspberry Pi B',
+  'Raspberry Pi Zero',
   'Raspberry Pi Zero W',
   'armv6',
   'armv7',
