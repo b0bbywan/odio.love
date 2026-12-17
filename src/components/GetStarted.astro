@@ -1,5 +1,5 @@
 ---
-import { installCmd, compatibleHardware, verifiedPlatforms, verifiedOther, imagerManifestUrl } from '../data/config.js';
+import { installCmd, supportedOs, hardwarePlatforms, imagerManifestUrl } from '../data/config.js';
 import { Flag, Terminal, Copy, Check } from '../icons';
 import CommunityReport from './CommunityReport.astro';
 import { buildGetStartedSchema } from '../data/schemas/get-started.js';
@@ -101,66 +101,55 @@ const howToJsonLd = buildGetStartedSchema({ installCmd, imagerManifestUrl });
       >documentation</a> for detailed guides and API reference.
     </p>
 
-    <!-- Compatible hardware -->
-    <div>
-      <h3 class="text-lg font-medium mb-5 text-text">Compatible hardware</h3>
-      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        {compatibleHardware.map((hw) => (
-          <li class="flex items-center gap-2.5 text-sm text-muted">
-            <Check width="14" height="14" class="text-moss shrink-0" aria-hidden="true" />
-            {hw.label}
-            {hw.communityReport && <CommunityReport href={hw.communityReport === true ? undefined : hw.communityReport} label={hw.label} />}
-          </li>
-        ))}
-      </ul>
-    </div>
-
     <!-- Beta disclaimer -->
-    <div class="mt-10 rounded-xl px-6 py-5 border flex flex-col gap-3 bg-bg border-border">
+    <div class="rounded-xl px-6 py-5 border bg-bg border-border">
       <p class="text-base text-muted">
-        odio is in <strong class="text-amber">beta</strong> — daily use is solid. Fresh installs can still hit edge cases across the long tail of hardware; upgrades now run over the air, from the web UI or Home Assistant.
+        odio is in <strong class="text-amber">beta</strong>: daily use is solid. Fresh installs can still hit edge cases across the long tail of hardware; upgrades now run over the air, from the web UI or Home Assistant.
         Try it on yours, <a
           href="https://github.com/b0bbywan/odios/issues"
           target="_blank"
           rel="noopener noreferrer"
           class="underline underline-offset-2 transition-colors text-leaf hover:text-text"
-        >report bugs</a> and help grow the list.
+        >report bugs</a> and <a
+          href="https://github.com/b0bbywan/odios/discussions/categories/show-and-tell"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline underline-offset-2 transition-colors text-leaf hover:text-text"
+        >add your setup ↗</a> to the tested list.
       </p>
-      <div>
-        <p class="text-xs uppercase tracking-widest mb-3 text-subtle">
-          Verified on -
-          <a
-            href="https://github.com/b0bbywan/odios/discussions/categories/show-and-tell"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="underline underline-offset-2 transition-colors normal-case tracking-normal text-subtle hover:text-muted"
-          >add yours ↗</a>
-        </p>
-        <div class="flex flex-col gap-2">
-          {verifiedPlatforms.map((p) => (
-            <div class="flex items-baseline gap-3">
-              <span class={`text-xs font-mono shrink-0 w-14 ${p.incoming ? 'text-subtle' : 'text-amber'}`}>{p.arch}</span>
-              {p.incoming
-                ? <span class="text-xs italic text-subtle">incoming…</span>
-                : <span class="text-sm text-muted">
-                    {p.examples.map((ex, i) => (
-                      <Fragment>
-                        {i > 0 && ', '}
-                        {ex.label}
-                        {ex.communityReport && <> <CommunityReport href={ex.communityReport === true ? undefined : ex.communityReport} label={ex.label} /></>}
-                      </Fragment>
-                    ))}
-                  </span>
-              }
+    </div>
+
+    <!-- Compatible hardware: supported boards and tested setups, per architecture -->
+    <div class="mt-10">
+      <h3 class="text-lg font-medium mb-1.5 text-text">Compatible hardware</h3>
+      <p class="text-sm mb-5 text-muted">{supportedOs}</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {hardwarePlatforms.map((p) => (
+          <div class="rounded-lg border border-border bg-surface p-4">
+            <div class="flex items-baseline justify-between gap-3 mb-1.5">
+              <span class={`font-mono text-xs ${p.incoming ? 'text-subtle' : 'text-amber'}`}>{p.arch}</span>
+              {p.note && <span class="text-xs text-subtle">{p.note}</span>}
             </div>
-          ))}
-          <div class="flex items-baseline gap-3 mt-1 pt-2 border-t border-border">
-            <span class="text-xs font-mono shrink-0 w-14 text-subtle">other</span>
-            <span class="text-sm text-subtle">
-              {verifiedOther.map((o) => `${o.label} (${o.note})`).join(', ')}
-            </span>
+            <p class="text-sm text-text mb-3">{p.boards}</p>
+            {p.incoming
+              ? <p class="text-xs italic text-subtle">incoming…</p>
+              : <Fragment>
+                  <p class="pt-2.5 mb-2 border-t border-border text-[11px] uppercase tracking-widest text-subtle">Tested</p>
+                  <ul class="flex flex-col gap-2">
+                    {p.tested.map((t) => (
+                      <li>
+                        <div class="flex items-center gap-1.5 text-[13px] text-text/80">
+                          {t.board}
+                          {t.communityReport && <CommunityReport href={t.communityReport === true ? undefined : t.communityReport} label={t.board} />}
+                        </div>
+                        <div class="text-xs text-muted">{t.os}</div>
+                      </li>
+                    ))}
+                  </ul>
+                </Fragment>
+            }
           </div>
-        </div>
+        ))}
       </div>
     </div>
   </div>
