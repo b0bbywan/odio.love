@@ -2,8 +2,9 @@ import { repos } from './repos.js';
 
 export interface VerifiedExample {
   label: string;
-  // Link to the community report, for setups tested by users rather than the maintainer
-  communityReport?: string;
+  // Community report, for setups tested by users rather than the maintainer:
+  // its public URL, or true for a report received privately (e.g. by email)
+  communityReport?: string | true;
 }
 
 export interface VerifiedPlatform {
@@ -14,8 +15,9 @@ export interface VerifiedPlatform {
 
 export interface CompatibleHardware {
   label: string;
-  // Link to the community report, for boards tested by users rather than the maintainer
-  communityReport?: string;
+  // Community report, for boards tested by users rather than the maintainer:
+  // its public URL, or true for a report received privately (e.g. by email)
+  communityReport?: string | true;
 }
 
 export interface VerifiedOther {
@@ -40,7 +42,7 @@ export const verifiedPlatforms: VerifiedPlatform[] = [
     examples: [
       { label: 'Raspberry Pi B' },
       { label: 'Raspberry Pi B+ - Raspberry Pi OS Lite (Trixie)' },
-      { label: 'Raspberry Pi Zero - Raspberry Pi OS Lite (Trixie)' },
+      { label: 'Raspberry Pi Zero - Raspberry Pi OS Lite (Trixie)', communityReport: true },
     ],
     incoming: false,
   },
