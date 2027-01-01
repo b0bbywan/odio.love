@@ -146,7 +146,7 @@ In 2020, during the first lockdown, I documented the whole stack in a [Medium se
 
 go-odio-api started in January 2026, as a way to test [Claude Code](https://claude.ai/code). The POC worked well enough to keep going. Home Assistant integration came next, since it was the goal from the start, then the [PWA](https://github.com/b0bbywan/odio-pwa) because the UI was inconvenient to reach, then the installer, to wrap up what I started in 2020 as a first complete use case of the API.
 
-The CI grew with it: unit tests, builds for every target (binaries, Docker images, apt and rpm packages), and an apt repository managed entirely by CI. A tagged release builds the package, the package lands in the repo, apt sees it.
+The CI grew with it: unit tests, builds for every target (binaries, Docker images, apt and rpm packages), and an apt repository managed entirely by CI. A tagged release builds the package, the package lands in the repo, apt sees it. An odios release is installed and upgraded in CI before it goes public, then its files can't be changed, and each one can be traced back to the workflow that built it.
 
 The installer is a vendored [Ansible](https://www.ansible.com/) archive run with a curl one-liner. Ansible because it is idempotent, vendored because resolving dependencies at install time is a failure waiting to happen. The flash image comes from the same playbook, frozen at release time, so a fresh install and an upgrade end up in the same state.
 
