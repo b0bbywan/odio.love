@@ -85,7 +85,7 @@ export const comparisonRows: ComparisonRow[] = [
   },
   {
     feature: 'Web radios',
-    odio: { value: '✅ Included (myMPD / upmpdcli)', positive: true },
+    odio: { value: '✅ Included', positive: true },
     volumio: { value: '✅ Free plugin', positive: true },
     commercial: { value: 'Varies', positive: null },
   },

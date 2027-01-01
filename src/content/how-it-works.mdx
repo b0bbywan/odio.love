@@ -74,6 +74,8 @@ The binary embeds a web UI, served by the same process. It is one client among o
 
 **Settings**: the gear in the UI header opens the node's settings page, served by [**odioctl**](https://github.com/b0bbywan/odioctl) behind go-odio-api's reverse proxy. Upgrade the whole stack, choose which components run, pick your Audio HAT, sign in to Qobuz or Tidal. Turning a component off undoes its changes and keeps its config. Everything on the page is also an `odioctl` command; what goes where is discussed in the [discussions](https://github.com/b0bbywan/odios/discussions).
 
+**Web apps**: go-odio-api also serves the web UIs of local services, each under its own path. myMPD and the CD & USB player open from the dashboard. The player shows the disc and the USB drives, ejects them, and searches web radios in [Radio Browser](https://www.radio-browser.info/).
+
 **Local screen**: the optional [**odio-kiosk**](https://github.com/b0bbywan/odio-framebuffer-ui) shows the UI full screen on `/dev/fb0` through Qt 6 WebEngine, without a desktop session. Off by default, arm64 and x86-64 only: Raspberry Pi OS armhf ships no QtWebEngine.
 
 **Remote controls**: a TV remote over HDMI-CEC, an infrared receiver, GPIO buttons, a Bluetooth or USB remote. Their keys go to the active player through MPRIS, and only to odio.
