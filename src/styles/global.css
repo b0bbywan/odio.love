@@ -220,7 +220,7 @@
  * `security.csp` in astro.config.mjs) blocks them. Keep new styles here.
  * ------------------------------------------------------------------------- */
 
-/* Header: external badge images (HACS, etc.) */
+/* Header: external badge images (Home Assistant, etc.) */
 .badge-img {
   height: 20px;
   width: auto;
