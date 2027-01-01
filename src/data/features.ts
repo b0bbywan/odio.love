@@ -49,7 +49,7 @@ export const features: Feature[] = [
   {
     id: 'cd',
     name: 'CD & USB Auto-play',
-    desc: 'Insert a disc or USB drive — playback starts automatically with full metadata and cover art via GnuDB and MusicBrainz.',
+    desc: 'Insert a disc or USB drive — playback starts automatically with full metadata and cover art via GnuDB and MusicBrainz. Replay or eject it from the web UI.',
     icon: Disc,
     docs: '/guides/audio-cd/',
   },
