@@ -73,7 +73,7 @@ export const repos: Repo[] = [
   {
     name: 'go-mpd-discplayer',
     label: 'CD / USB player',
-    desc: 'CD and USB auto-play daemon with metadata.',
+    desc: 'CD and USB auto-play daemon with metadata, and a web UI to control them and search web radios.',
     url: 'https://github.com/b0bbywan/go-mpd-discplayer',
     live: null,
     tech: { label: 'Go', color: '#00ADD8' },
@@ -84,7 +84,7 @@ export const repos: Repo[] = [
   {
     name: 'go-disc-cuer',
     label: 'CUE library',
-    desc: 'Disc metadata fetcher behind CD auto-play.',
+    desc: 'Reads and ejects the disc, and fetches its metadata, behind CD auto-play.',
     url: 'https://github.com/b0bbywan/go-disc-cuer',
     live: null,
     tech: { label: 'Go', color: '#00ADD8' },
