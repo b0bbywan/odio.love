@@ -14,7 +14,7 @@ export const features: Feature[] = [
   {
     id: 'bluetooth',
     name: 'Bluetooth Audio',
-    desc: 'Works like any commercial speaker. Control power and pairing from the UI, PWA or Home Assistant.',
+    desc: 'Works like any commercial speaker, in aptX or aptX HD with phones that support it. Control power and pairing from the UI, PWA or Home Assistant.',
     icon: Bluetooth,
     docs: '/guides/bluetooth/',
   },
