@@ -5,7 +5,7 @@
 odio runs on Pi B/Zero/Zero W through Pi 5 (armv6l/armv7/arm64) and on x86-64 Debian 13 or Ubuntu 26.04. One install script, MPD-based, hackable end-to-end, designed for Home Assistant integration as native entities (not just a media player card).
 
 ## What sets it apart
-- Audio protocols: AirPlay 2, Bluetooth audio, Snapcast multi-room, UPnP/DLNA, PulseAudio TCP sink, web radios, CD & USB auto-play with metadata
+- Audio protocols: AirPlay 2, Bluetooth audio, Snapcast multi-room, UPnP/DLNA, PulseAudio TCP sink, web radios (Radio Browser search in the web UI), CD & USB auto-play with metadata
 - Streaming services: Qobuz (incl. Qobuz Connect), Tidal, Spotify Connect
 - Native Home Assistant integration (services, outputs, Bluetooth, power)
 - Remote controls: TV remote over HDMI-CEC, infrared, GPIO buttons, Bluetooth and USB remotes
