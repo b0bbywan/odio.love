@@ -22,7 +22,7 @@ The whole stack runs in your user session. The system footprint is short enough 
 
 <img
   src="/architecture-network.svg"
-  alt="odio network diagram: Mac/PC, Phone/Tablet and NAS connect to odios services (Shairport Sync, spotifyd, BlueZ, upmpdcli, Snapcast, MPD) and go-odio-api via AirPlay, Spotify Connect, Bluetooth, UPnP, Snapcast, PulseAudio TCP, odio-pwa, and Home Assistant"
+  alt="How sound flows through an odio node: Bluetooth, AirPlay 2, Spotify Connect, Snapcast, UPnP / DLNA, CD, USB and web radios, your library and Linux desktops each come in their own way, and PulseAudio mixes them all to your amp or a Bluetooth speaker. go-odio-api reaches players and services through D-Bus (MPRIS, systemd, BlueZ), and talks to PulseAudio"
   loading="lazy"
   decoding="async"
   class="hiw-figure"
@@ -58,7 +58,7 @@ MPRIS is the freedesktop standard through which Linux media apps (MPD, mpv, Fire
 
 <img
   src="/architecture.svg"
-  alt="odio architecture diagram: clients (odio-pwa, odio-ha, custom) connect via HTTP and SSE to go-odio-api, which controls MPD, Shairport Sync, Snapcast, upmpdcli, spotifyd, and BlueZ via systemctl within a systemd user session"
+  alt="What go-odio-api connects: the web UI, odio-pwa, odio-ha, your own client and remote controls on one side, and on the other the players (MPRIS), sound, Bluetooth, services, power, upgrades and web apps of the node. Commands go one way, live events come back. Remote keys go through go-odio-api too, to players, sound, Bluetooth, services and power"
   loading="lazy"
   decoding="async"
   class="hiw-figure hiw-figure-end"
