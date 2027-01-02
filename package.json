@@ -12,7 +12,6 @@
     "csp:check": "node scripts/csp.mjs --check",
     "lint": "eslint .",
     "test": "vitest run",
-    "diagrams": "node scripts/generate-diagram.mjs",
     "og": "node scripts/generate-og.mjs",
     "preview": "astro preview"
   },
