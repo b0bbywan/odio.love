@@ -55,6 +55,7 @@ const screenshots = [
   'bt-playing.png',
   'bt-output.png',
   'webradio-cover.png',
+  'webradio-search.webp',
   'embedded-ui.png',
   'odio-ha.png',
   'pwa-instances.png',
